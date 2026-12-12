@@ -194,20 +194,25 @@
       </div>
 
       <!-- 채널 선택 & 복사 안내 영역 -->
-      <div id="channelBox" class="hidden mt-5 p-4 rounded-2xl bg-burgundy-soft border border-burgundy-light">
-        <p class="text-xs font-bold text-burgundy-main mb-1">성적 요약이 복사되었습니다</p>
-        <p id="scoreSummaryText" class="text-xs text-stone-700 bg-white p-2.5 rounded-xl border border-burgundy-light/70 mb-3 leading-relaxed"></p>
-        <p class="text-[11px] text-stone-500 mb-3">원하시는 상담 채널을 누르면 이동합니다. 채팅창에 붙여넣기(Ctrl+V / 길게 누르기)만 하시면 됩니다.</p>
+      <div id="channelBox" class="hidden mt-5 p-4 rounded-2xl bg-burgundy-soft border-2 border-[#6B1426]/30">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-extrabold text-burgundy-main">신청서 내용이 복사되었습니다</span>
+          <span class="text-[11px] font-semibold text-stone-500">아래 버튼으로 바로 연결</span>
+        </div>
+        <pre id="scoreSummaryText" class="text-xs text-stone-800 bg-white p-3 rounded-xl border border-burgundy-light mb-3 leading-relaxed whitespace-pre-wrap font-sans"></pre>
+        <p class="text-[11px] text-stone-600 mb-3 leading-relaxed">
+          원하는 상담 채널 버튼을 누른 뒤, 열린 채팅창이나 DM에 <strong>붙여넣기(길게 누르기 / Ctrl+V)</strong>만 하시면 접수가 완료됩니다.
+        </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <a id="kakaoLink" href="https://pf.kakao.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center py-3 px-3 bg-[#FEE500] hover:bg-yellow-300 text-stone-950 font-bold text-xs rounded-xl transition">
-            카카오톡 신청
+        <div class="grid grid-cols-1 gap-2">
+          <a id="kakaoLink" href="https://pf.kakao.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center py-3 px-4 bg-[#FEE500] hover:bg-yellow-300 text-stone-950 font-bold text-sm rounded-xl transition">
+            카카오톡으로 컨설팅 신청하기 (카톡ID: 두 공부)
           </a>
-          <a id="instaLink" href="https://ig.me/m/YOUR_INSTAGRAM_ID" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center py-3 px-3 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-bold text-xs rounded-xl transition">
-            인스타 DM 신청
+          <a id="instaLink" href="https://ig.me/m/YOUR_INSTAGRAM_ID" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center py-3 px-4 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-bold text-sm rounded-xl transition">
+            인스타그램 DM으로 컨설팅 신청하기
           </a>
-          <a href="tel:010-5769-9021" class="flex items-center justify-center py-3 px-3 bg-stone-800 hover:bg-stone-700 text-white font-bold text-xs rounded-xl transition">
-            전화 문의
+          <a href="tel:010-5769-9021" class="flex items-center justify-center py-3 px-4 bg-stone-800 hover:bg-stone-700 text-white font-bold text-sm rounded-xl transition">
+            전화 문의 연결 (010-5769-9021)
           </a>
         </div>
       </div>
@@ -324,8 +329,12 @@
         `- 탐구2(${tam2Name}): 백분위 ${tam2}\n` +
         `- 영어: ${eng}등급`;
 
-      document.getElementById('scoreSummaryText').innerText = summary;
-      document.getElementById('channelBox').classList.remove('hidden');
+      const summaryEl = document.getElementById('scoreSummaryText');
+      const channelBox = document.getElementById('channelBox');
+
+      summaryEl.textContent = summary;
+      channelBox.classList.remove('hidden');
+      channelBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summary).catch(() => {});
