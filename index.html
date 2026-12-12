@@ -46,7 +46,7 @@
       </p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
         <a href="#analyzer" class="w-full sm:w-auto px-6 py-4 bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold rounded-xl shadow-lg transition">
-          간이 정시 합격선 진단하기
+          지원가능대학 분석 신청하기
         </a>
         <a href="#consult" class="w-full sm:w-auto px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/20 transition">
           컨설팅 프로그램 안내
@@ -73,14 +73,14 @@
     </div>
   </section>
 
-  <!-- 간이 정시 분석기 섹션 -->
+  <!-- 정시 분석 신청 섹션 -->
   <section id="analyzer" class="max-w-lg mx-auto px-5 pt-14 pb-6">
     <div class="bg-white rounded-3xl shadow-sm border border-burgundy-light p-6">
       <div class="flex items-center justify-between mb-4">
         <span class="text-xs font-bold uppercase tracking-wider text-burgundy-main bg-burgundy-soft px-3 py-1 rounded-full">
-          MINI 정시 분석기
+          정시 분석 신청
         </span>
-        <span class="text-xs text-stone-400">선택과목 · 백분위 기준</span>
+        <span class="text-xs text-stone-400">카톡 · 인스타 DM 연결</span>
       </div>
       <h2 class="text-xl font-bold text-stone-900 mb-1">내 성적 지원 가능 라인 확인</h2>
       <p class="text-xs text-stone-500 mb-6">과목 칸을 눌러 세부 선택과목을 고르고 백분위와 등급을 입력해 보세요.</p>
@@ -188,16 +188,25 @@
           </select>
         </div>
 
-        <button onclick="analyzeScore()" class="w-full py-3.5 bg-burgundy-main hover:bg-[#520E1C] text-white font-bold rounded-xl transition shadow-sm mt-2">
-          지원 가능 대학군 분석하기
+        <button type="button" onclick="openChannelModal()" class="w-full py-3.5 bg-burgundy-main hover:bg-[#520E1C] text-white font-bold rounded-xl transition shadow-sm mt-2">
+          지원가능대학 분석 신청하기
         </button>
       </div>
 
-      <!-- 분석 결과 출력 영역 -->
-      <div id="resultBox" class="hidden mt-5 p-4 rounded-2xl bg-burgundy-soft border border-burgundy-light">
-        <p id="resultSubSummary" class="text-[11px] font-semibold text-burgundy-main mb-1 leading-relaxed"></p>
-        <p id="resultTitle" class="text-base font-extrabold text-stone-900 mb-1.5"></p>
-        <p id="resultDesc" class="text-xs text-stone-600 leading-relaxed"></p>
+      <!-- 채널 선택 & 복사 안내 영역 -->
+      <div id="channelBox" class="hidden mt-5 p-4 rounded-2xl bg-burgundy-soft border border-burgundy-light">
+        <p class="text-xs font-bold text-burgundy-main mb-1">성적 요약이 복사되었습니다</p>
+        <p id="scoreSummaryText" class="text-xs text-stone-700 bg-white p-2.5 rounded-xl border border-burgundy-light/70 mb-3 leading-relaxed"></p>
+        <p class="text-[11px] text-stone-500 mb-3">원하시는 상담 채널을 누르면 이동합니다. 채팅창에 붙여넣기(Ctrl+V / 길게 누르기)만 하시면 됩니다.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a id="kakaoLink" href="https://pf.kakao.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center py-3 px-4 bg-[#FEE500] hover:bg-yellow-300 text-stone-950 font-bold text-sm rounded-xl transition">
+            카카오톡으로 신청하기
+          </a>
+          <a id="instaLink" href="https://ig.me/m/YOUR_INSTAGRAM_ID" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center py-3 px-4 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-bold text-sm rounded-xl transition">
+            인스타 DM으로 신청하기
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -253,11 +262,11 @@
       </p>
 
       <div class="space-y-3">
-        <a href="https://pf.kakao.com" target="_blank" class="block w-full py-4 bg-[#FEE500] hover:bg-yellow-300 text-stone-950 font-bold rounded-xl shadow-md transition">
+        <a href="https://pf.kakao.com" target="_blank" rel="noopener noreferrer" class="block w-full py-4 bg-[#FEE500] hover:bg-yellow-300 text-stone-950 font-bold rounded-xl shadow-md transition">
           카카오톡 실시간 상담 문의
         </a>
-        <a href="tel:010-0000-0000" class="block w-full py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/25 transition">
-          전화 상담 바로 연결
+        <a href="https://ig.me/m/YOUR_INSTAGRAM_ID" target="_blank" rel="noopener noreferrer" class="block w-full py-4 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-bold rounded-xl shadow-md transition">
+          인스타그램 DM 상담 문의
         </a>
       </div>
 
@@ -268,17 +277,17 @@
   </section>
 
   <script>
-    function analyzeScore() {
+    function openChannelModal() {
       const korSub = document.getElementById('korSub').value;
       const mathSub = document.getElementById('mathSub').value;
       const tam1Raw = document.getElementById('tam1Sub').value;
       const tam2Raw = document.getElementById('tam2Sub').value;
 
-      const kor = parseFloat(document.getElementById('kor').value);
-      const math = parseFloat(document.getElementById('math').value);
-      const tam1 = parseFloat(document.getElementById('tam1').value);
-      const tam2 = parseFloat(document.getElementById('tam2').value);
-      const eng = parseInt(document.getElementById('eng').value, 10);
+      const kor = document.getElementById('kor').value.trim();
+      const math = document.getElementById('math').value.trim();
+      const tam1 = document.getElementById('tam1').value.trim();
+      const tam2 = document.getElementById('tam2').value.trim();
+      const eng = document.getElementById('eng').value;
 
       if (!korSub || !mathSub || !tam1Raw || !tam2Raw) {
         alert('국어, 수학, 탐구1, 탐구2의 선택과목을 모두 골라 주세요.');
@@ -290,48 +299,28 @@
         return;
       }
 
-      if (isNaN(kor) || isNaN(math) || isNaN(tam1) || isNaN(tam2)) {
+      if (!kor || !math || !tam1 || !tam2) {
         alert('국어, 수학, 탐구1, 탐구2 백분위를 모두 입력해 주세요.');
         return;
       }
 
-      const [tam1Type, tam1Name] = tam1Raw.split('|');
-      const [tam2Type, tam2Name] = tam2Raw.split('|');
+      const [, tam1Name] = tam1Raw.split('|');
+      const [, tam2Name] = tam2Raw.split('|');
 
-      const tamAvg = (tam1 + tam2) / 2;
-      const avg = ((kor + math + tamAvg) / 3).toFixed(1);
+      const summary =
+        `[지원가능대학 분석 신청]\n` +
+        `- 국어(${korSub}): 백분위 ${kor}\n` +
+        `- 수학(${mathSub}): 백분위 ${math}\n` +
+        `- 탐구1(${tam1Name}): 백분위 ${tam1}\n` +
+        `- 탐구2(${tam2Name}): 백분위 ${tam2}\n` +
+        `- 영어: ${eng}등급`;
 
-      let tamCombo = '';
-      if (tam1Type === '사탐' && tam2Type === '사탐') {
-        tamCombo = `사탐 2과목 (${tam1Name} · ${tam2Name})`;
-      } else if (tam1Type === '과탐' && tam2Type === '과탐') {
-        tamCombo = `과탐 2과목 (${tam1Name} · ${tam2Name})`;
-      } else {
-        tamCombo = `사탐·과탐 혼합 (${tam1Name} · ${tam2Name})`;
+      document.getElementById('scoreSummaryText').innerText = summary;
+      document.getElementById('channelBox').classList.remove('hidden');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).catch(() => {});
       }
-
-      let title = '';
-      let desc = '';
-
-      if (avg >= 95 && eng <= 2) {
-        title = `평균 백분위 ${avg} — 최상위권 · 의약학/SKY 지원권`;
-        desc = `${mathSub} 및 ${tamCombo}의 변환표준점수 유불리와 대학별 가산점(과탐·Ⅱ과목 등)에 따라 합격 당락이 갈리는 구간입니다. 대학별 정밀 환산이 필수입니다.`;
-      } else if (avg >= 89 && eng <= 2) {
-        title = `평균 백분위 ${avg} — 서울 주요 상위권 대학 지원권`;
-        desc = `${korSub}·${mathSub} 반영 비중과 ${tamCombo} 허용·가산점 여부에 따라 유불리가 크게 나뉩니다. 가·나·다군 조합으로 상향과 적정 카드를 동시에 설계할 수 있습니다.`;
-      } else if (avg >= 80) {
-        title = `평균 백분위 ${avg} — 인서울 중상위권 · 수도권 주요 대학 지원권`;
-        desc = `우수 영역 가중치가 높고 ${tamCombo} 조합에 유리한 변환점수를 부여하는 대학을 선별하면 환산점수를 크게 끌어올릴 수 있습니다.`;
-      } else {
-        title = `평균 백분위 ${avg} — 수도권 · 지방 거점 국립대 맞춤 전략권`;
-        desc = `백분위 반영 대학과 탐구 상위 1과목만 반영하는 대학 등 ${tamCombo} 조합에 유리한 전형을 찾아 안정적인 합격선을 설계해야 합니다.`;
-      }
-
-      document.getElementById('resultSubSummary').innerText =
-        `선택 조합: 국어(${korSub}) · 수학(${mathSub}) · ${tamCombo} · 영어 ${eng}등급`;
-      document.getElementById('resultTitle').innerText = title;
-      document.getElementById('resultDesc').innerText = desc;
-      document.getElementById('resultBox').classList.remove('hidden');
     }
   </script>
 </body>
